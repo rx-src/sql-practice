@@ -24,5 +24,9 @@ connection.commit()
 cursor.execute("SELECT * FROM tasks")
 results = cursor.fetchall()
 
-for row in results:
+cursor.execute("SELECT * FROM tasks WHERE priority = 'high'")
+high_priority = cursor.fetchall()
+
+print("\nHigh priority tasks:")
+for row in high_priority:
     print(row)
