@@ -27,6 +27,9 @@ cursor.execute("INSERT OR IGNORE INTO categories (name) VALUES ('Pets')")
 cursor.execute("INSERT OR IGNORE INTO tasks (title, priority, done, category_id) VALUES ('Buy groceries', 'low', 0, 1)")
 cursor.execute("INSERT OR IGNORE INTO tasks (title, priority, done, category_id) VALUES ('Finish resume', 'high', 0, 2)")
 cursor.execute("INSERT OR IGNORE INTO tasks (title, priority, done, category_id) VALUES ('Walk the dog', 'medium', 1, 3)")
+cursor.execute("INSERT OR IGNORE INTO tasks (title, priority, done, category_id) VALUES ('Clean the car', 'low', 0, 1)")
+cursor.execute("INSERT OR IGNORE INTO tasks (title, priority, done, category_id) VALUES ('Return library books', 'low', 1, 1)")
+cursor.execute("INSERT OR IGNORE INTO tasks (title, priority, done, category_id) VALUES ('Update LinkedIn', 'medium', 0, 2)")
 
 connection.commit()
 
@@ -39,4 +42,16 @@ joined_results = cursor.fetchall()
 
 print("\nTasks with their category names:")
 for row in joined_results:
+    print(row)
+
+cursor.execute("""
+    SELECT categories.name, COUNT(tasks.id)
+    FROM tasks
+    JOIN categories ON tasks.category_id = categories.id
+    GROUP BY categories.name
+""")
+counts = cursor.fetchall()
+
+print("\nNumber of tasks per category:")
+for row in counts:
     print(row)
