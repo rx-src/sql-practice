@@ -27,6 +27,42 @@ results = cursor.fetchall()
 cursor.execute("SELECT * FROM tasks WHERE priority = 'high'")
 high_priority = cursor.fetchall()
 
+cursor.execute("SELECT * FROM tasks WHERE priority = 'high' OR done = 1")
+important_or_done = cursor.fetchall()
+
+print("\nHigh priority OR already done:")
+for row in important_or_done:
+    print(row)
+
+cursor.execute("SELECT * FROM tasks WHERE priority = 'low' and done = 0")
+low_and_pending = cursor.fetchall()
+
+print("\nLow priority AND not done:")
+for row in low_and_pending:
+    print(row)
+
+cursor.execute("SELECT * FROM tasks ORDER BY priority")
+sorted_tasks = cursor.fetchall()
+
+print("\nTasks sorted by priority:")
+for row in sorted_tasks:
+    print(row)
+
 print("\nHigh priority tasks:")
 for row in high_priority:
+    print(row)
+
+cursor.execute("""
+    SELECT * FROM tasks
+    ORDER BY
+        CASE priority
+            WHEN 'high' THEN 1
+            WHEN 'medium' THEN 2
+            WHEN 'low' THEN 3
+        END
+""")
+custom_sorted = cursor.fetchall()
+
+print("\nTasks sorted by actual priority order:")
+for row in custom_sorted:
     print(row)
