@@ -52,6 +52,19 @@ cursor.execute("""
 """)
 counts = cursor.fetchall()
 
+cursor.execute("""
+    SELECT categories.name, SUM(tasks.done)
+    FROM tasks
+    JOIN categories ON tasks.category_id = categories.id
+    GROUP BY categories.name
+""")
+completed_counts = cursor.fetchall()
+
+
 print("\nNumber of tasks per category:")
 for row in counts:
+    print(row)
+
+print("\nCompleted tasks per category:")
+for row in completed_counts:
     print(row)
