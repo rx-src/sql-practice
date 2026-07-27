@@ -23,6 +23,7 @@ cursor.execute("""
 cursor.execute("INSERT OR IGNORE INTO categories (name) VALUES ('Errands')")
 cursor.execute("INSERT OR IGNORE INTO categories (name) VALUES ('Career')")
 cursor.execute("INSERT OR IGNORE INTO categories (name) VALUES ('Pets')")
+cursor.execute("INSERT OR IGNORE INTO categories (name) VALUES ('Fitness')")
 
 cursor.execute("INSERT OR IGNORE INTO tasks (title, priority, done, category_id) VALUES ('Buy groceries', 'low', 0, 1)")
 cursor.execute("INSERT OR IGNORE INTO tasks (title, priority, done, category_id) VALUES ('Finish resume', 'high', 0, 2)")
@@ -79,4 +80,15 @@ errands_tasks = cursor.fetchall()
 
 print("\nTasks in the Errands category (via subquery):")
 for row in errands_tasks:
+    print(row)
+
+cursor.execute("""
+    SELECT categories.name, tasks.title
+    FROM categories
+    LEFT JOIN tasks ON categories.id = tasks.category_id
+""")
+all_categories = cursor.fetchall()
+
+print("\nAll categories, even empty ones:")
+for row in all_categories:
     print(row)
