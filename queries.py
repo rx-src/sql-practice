@@ -68,3 +68,15 @@ for row in counts:
 print("\nCompleted tasks per category:")
 for row in completed_counts:
     print(row)
+
+cursor.execute("""
+    SELECT * FROM tasks
+    WHERE category_id = (
+        SELECT id FROM categories WHERE name = 'Errands'
+    )
+""")
+errands_tasks = cursor.fetchall()
+
+print("\nTasks in the Errands category (via subquery):")
+for row in errands_tasks:
+    print(row)
